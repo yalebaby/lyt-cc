@@ -1,0 +1,22 @@
+# 数据库文件
+*.db
+*.db-shm
+*.db-wal
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# 选股结果 CSV
+old_duck_stocks_*.csv
+fxgz_*.csv
+fxgz_backtest_*.csv
+backtest_v1*.csv
+fuxing_*.csv
+hot_sector_analysis_*.csv
+
+# 环境变量
+.env

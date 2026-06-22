@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.baostock.com)",
+      "WebSearch",
+      "PowerShell(curl *)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://www.baostock.com/\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://www.baostock.com/mainContent?file=home.md\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://www.baostock.com/articleMall/api/ad-config\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://www.baostock.com/articleMall/api/static/tools.md\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://github.com/baostock\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://www.baostock.com/doc\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://pypi.org/project/baostock/\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://www.baostock.com/index\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://www.baostock.com/query\" -UseBasicParsing | Select-Object -ExpandProperty Content)",
+      "PowerShell(Set-Content *)",
+      "WebFetch(domain:github.com)",
+      "PowerShell(curl.exe -s \"https://api.github.com/repos/sngyai/Sequoia-X\" | ConvertFrom-Json | Select-Object full_name, description, topics, language, stargazers_count)",
+      "PowerShell(curl.exe -s \"https://api.github.com/repos/sngyai/Sequoia-X/contents\" | ConvertFrom-Json | Select-Object name, type)",
+      "PowerShell($resp = Invoke-WebRequest -Uri \"https://api.github.com/repos/sngyai/Sequoia-X/contents\" -UseBasicParsing; \\($resp.Content | ConvertFrom-Json\\) | Select-Object name, type, path)",
+      "PowerShell(gh repo *)",
+      "PowerShell(gh api *)",
+      "PowerShell(pip install *)",
+      "PowerShell(curl.exe -s -o nul -w \"%{http_code}\" \"http://www.baostock.com\" --connect-timeout 5; Write-Host \"\"; curl.exe -s -o nul -w \"%{http_code}\" \"https://baostock.com\" --connect-timeout 5)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Start-Sleep -Seconds 60; python -c \"import baostock as bs, time; bs.login\\(\\); t0=time.time\\(\\); rs=bs.query_history_k_data_plus\\('sh.600000','date,close',start_date='2026-06-01',end_date='2026-06-12',frequency='d',adjustflag='3'\\); print\\(f'query: {rs.error_code}, took {time.time\\(\\)-t0:.1f}s'\\); cnt=0; [cnt for _ in iter\\(lambda: rs.next\\(\\) and rs.get_row_data\\(\\), None\\)]; print\\(f'rows: {cnt}'\\); bs.logout\\(\\)\")",
+      "PowerShell(python -c \"import baostock; print\\(f'version: {baostock.__version__}'\\); print\\(baostock.__file__\\)\" 2>$null)",
+      "PowerShell(python -c \"import socket; s=socket.socket\\(\\); s.settimeout\\(10\\); s.connect\\(\\('public-api.baostock.com', 10030\\)\\); print\\('connected!'\\); s.close\\(\\)\")",
+      "PowerShell(python -c \"import ast; ast.parse\\(open\\('data/baostock_api.py'\\).read\\(\\)\\); print\\('baostock_api.py OK'\\)\")",
+      "PowerShell(python -c \"import ast; ast.parse\\(open\\('data/data_updater.py'\\).read\\(\\)\\); print\\('data_updater.py OK'\\)\")",
+      "PowerShell(python -c \"import ast; ast.parse\\(open\\('main.py'\\).read\\(\\)\\); print\\('main.py OK'\\)\")",
+      "PowerShell(python -c \"import ast; ast.parse\\(open\\('data/baostock_api.py', encoding='utf-8'\\).read\\(\\)\\); print\\('baostock_api.py OK'\\)\")",
+      "PowerShell(python main.py status 2>&1)",
+      "PowerShell(python main.py update --backfill 2>&1)",
+      "PowerShell(python _check_db.py)",
+      "PowerShell(python _import_fuxing.py)",
+      "PowerShell(python main.py status)",
+      "Skill(karpathy-guidelines)"
+    ]
+  }
+}
