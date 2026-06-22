@@ -12,10 +12,12 @@ build/
 
 # 选股结果 CSV
 old_duck_stocks_*.csv
+old_duck_backtest_*.csv
 fxgz_*.csv
 fxgz_backtest_*.csv
 backtest_v1*.csv
 fuxing_*.csv
+fuxing_2026*.csv
 hot_sector_analysis_*.csv
 
 # 环境变量
